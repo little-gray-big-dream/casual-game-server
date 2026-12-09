@@ -1,4 +1,4 @@
-package io.github.littlegraybigdream.casual.entity.eightball;
+package com.maple.game.casual.entity.eightball;
 
 public enum EightBallMode {
     SINGLES("eight-ball-1v1", 2),

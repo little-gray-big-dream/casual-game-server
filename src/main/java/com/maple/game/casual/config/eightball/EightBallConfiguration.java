@@ -1,12 +1,12 @@
-package io.github.littlegraybigdream.casual.config.eightball;
+package com.maple.game.casual.config.eightball;
 
-import io.github.littlegraybigdream.casual.controller.eightball.EightBallController;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallMode;
+import com.maple.game.casual.controller.eightball.EightBallController;
+import com.maple.game.casual.entity.eightball.EightBallMode;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import rtg.game.GameFamily;
-import rtg.game.GameType;
+import com.maple.rtg.game.GameFamily;
+import com.maple.rtg.game.GameType;
 
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(EightBallSettings.class)

@@ -1,6 +1,6 @@
-package io.github.littlegraybigdream.casual.controller;
+package com.maple.game.casual.controller;
 
-import io.github.littlegraybigdream.casual.manager.GameCatalogManager;
+import com.maple.game.casual.manager.GameCatalogManager;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

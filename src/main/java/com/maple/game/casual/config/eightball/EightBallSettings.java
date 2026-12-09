@@ -1,6 +1,6 @@
-package io.github.littlegraybigdream.casual.config.eightball;
+package com.maple.game.casual.config.eightball;
 
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group;
+import com.maple.game.casual.entity.eightball.EightBallView.Group;
 import java.util.HashSet;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;

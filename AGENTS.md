@@ -2,6 +2,8 @@
 
 本仓库用 Java 实现具体玩法，通过 Maven 引入 RTG。房间、匹配、准备、输入序号、暂停和重连复用 RTG 公共协议。游戏负责自己的动作、规则、逐房间的状态和胜负判定。渠道接入中台另行规划。
 
+沿用 `fishing` 的 Maven 组织名 `com.maple`。业务代码使用 `com.maple.game.casual` 根包，框架类从 `com.maple.rtg` 导入。
+
 ## 新玩法放在哪里
 
 沿用 `fishing` 的分包方式。顶层按职责划分，同一玩法在各层使用相同的小写子包名。黑八使用 `eightball`。

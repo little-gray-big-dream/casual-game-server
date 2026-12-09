@@ -1,13 +1,13 @@
-package io.github.littlegraybigdream.casual.controller.eightball;
+package com.maple.game.casual.controller.eightball;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import io.github.littlegraybigdream.casual.config.eightball.EightBallSettings;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallError;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Stage;
-import io.github.littlegraybigdream.casual.manager.eightball.EightBallManager;
+import com.maple.game.casual.config.eightball.EightBallSettings;
+import com.maple.game.casual.entity.eightball.EightBallError;
+import com.maple.game.casual.entity.eightball.EightBallView;
+import com.maple.game.casual.entity.eightball.EightBallView.Stage;
+import com.maple.game.casual.manager.eightball.EightBallManager;
 import java.util.List;
-import rtg.game.Game;
+import com.maple.rtg.game.Game;
 
 /** A room creates one controller and one manager for its entire match. */
 public final class EightBallController implements Game.Timed {

@@ -82,4 +82,4 @@
 - `{"op":"leave"}` 主动离房。对局中有人主动离开或掉线超过保座期时，房间以 `LEFT` 或 `TIMEOUT` 结束，前端应优先显示房间结束原因。框架中止时 `game` 可保留最后业务阶段，`winnerTeam` 可为空。
 - 错误形如 `{"type":"error","code":"INVALID_PLACEMENT"}`，只发给提交方。`NOT_YOUR_TURN` 表示座位无出杆权；`STALE_TURN` 表示杆次已变；`WRONG_STAGE` 表示该操作与阶段不符；`BAD_ACTION` 表示动作、方向、力度或数值类型无效；`INVALID_PLACEMENT` 表示需重新选点。`ROOM_INACTIVE` 表示对局暂停或已结束。显示错误后继续消费快照。
 
-基础房间命令及带账号的会话恢复流程见 [RTG 公共协议](https://github.com/little-gray-big-dream/RTG/blob/f46abc67622ea689fd5d4db359620a28072ddfaa/docs/protocol.md)。
+基础房间命令及带账号的会话恢复流程见 [RTG 公共协议](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/protocol.md)。

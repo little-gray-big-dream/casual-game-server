@@ -1,9 +1,9 @@
-package io.github.littlegraybigdream.casual.manager;
+package com.maple.game.casual.manager;
 
-import io.github.littlegraybigdream.casual.dao.GameTypeDao;
+import com.maple.game.casual.dao.GameTypeDao;
 import java.util.List;
 import org.springframework.stereotype.Service;
-import rtg.game.GameFamily;
+import com.maple.rtg.game.GameFamily;
 
 @Service
 public class GameCatalogManager {

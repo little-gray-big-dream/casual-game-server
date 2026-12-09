@@ -1,4 +1,4 @@
-package io.github.littlegraybigdream.casual.entity.eightball;
+package com.maple.game.casual.entity.eightball;
 
 import java.util.List;
 

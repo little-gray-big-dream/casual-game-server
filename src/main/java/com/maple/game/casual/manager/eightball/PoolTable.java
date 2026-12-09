@@ -1,15 +1,15 @@
-package io.github.littlegraybigdream.casual.manager.eightball;
+package com.maple.game.casual.manager.eightball;
 
-import io.github.littlegraybigdream.casual.config.eightball.EightBallSettings;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.BallView;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group;
+import com.maple.game.casual.config.eightball.EightBallSettings;
+import com.maple.game.casual.entity.eightball.EightBallView.BallView;
+import com.maple.game.casual.entity.eightball.EightBallView.Group;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.List;
-import static io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group.CUE_BALL;
-import static io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group.LAST_OBJECT_BALL;
+import static com.maple.game.casual.entity.eightball.EightBallView.Group.CUE_BALL;
+import static com.maple.game.casual.entity.eightball.EightBallView.Group.LAST_OBJECT_BALL;
 
 /** Top-down table. All distances use the same units as the wire protocol. */
 final class PoolTable {

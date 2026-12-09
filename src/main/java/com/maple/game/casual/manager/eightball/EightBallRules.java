@@ -1,10 +1,10 @@
-package io.github.littlegraybigdream.casual.manager.eightball;
+package com.maple.game.casual.manager.eightball;
 
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Foul;
-import static io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group.CUE_BALL;
-import static io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group.EIGHT_BALL;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Outcome;
+import com.maple.game.casual.entity.eightball.EightBallView.Group;
+import com.maple.game.casual.entity.eightball.EightBallView.Foul;
+import static com.maple.game.casual.entity.eightball.EightBallView.Group.CUE_BALL;
+import static com.maple.game.casual.entity.eightball.EightBallView.Group.EIGHT_BALL;
+import com.maple.game.casual.entity.eightball.EightBallView.Outcome;
 
 final class EightBallRules {
     private static final int MIN_BREAK_RAIL_BALLS = 4;

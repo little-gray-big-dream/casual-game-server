@@ -1,9 +1,9 @@
-package io.github.littlegraybigdream.casual.dao;
+package com.maple.game.casual.dao;
 
 import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Repository;
-import rtg.game.GameType;
+import com.maple.rtg.game.GameType;
 
 @Repository
 public class GameTypeDao {

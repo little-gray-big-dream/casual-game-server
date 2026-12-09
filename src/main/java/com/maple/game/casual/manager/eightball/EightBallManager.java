@@ -1,13 +1,13 @@
-package io.github.littlegraybigdream.casual.manager.eightball;
+package com.maple.game.casual.manager.eightball;
 
-import io.github.littlegraybigdream.casual.config.eightball.EightBallSettings;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallError;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Foul;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Group;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Outcome;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.ShotResult;
-import io.github.littlegraybigdream.casual.entity.eightball.EightBallView.Stage;
+import com.maple.game.casual.config.eightball.EightBallSettings;
+import com.maple.game.casual.entity.eightball.EightBallError;
+import com.maple.game.casual.entity.eightball.EightBallView;
+import com.maple.game.casual.entity.eightball.EightBallView.Foul;
+import com.maple.game.casual.entity.eightball.EightBallView.Group;
+import com.maple.game.casual.entity.eightball.EightBallView.Outcome;
+import com.maple.game.casual.entity.eightball.EightBallView.ShotResult;
+import com.maple.game.casual.entity.eightball.EightBallView.Stage;
 import java.util.List;
 
 public final class EightBallManager {

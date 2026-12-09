@@ -1,6 +1,6 @@
-package io.github.littlegraybigdream.casual.entity.eightball;
+package com.maple.game.casual.entity.eightball;
 
-import rtg.game.RuleViolation;
+import com.maple.rtg.game.RuleViolation;
 
 public enum EightBallError {
     NOT_YOUR_TURN, STALE_TURN, INVALID_PLACEMENT, BAD_ACTION, WRONG_STAGE;

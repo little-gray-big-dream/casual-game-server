@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: little-gray-big-dream/RTG
-          ref: f46abc67622ea689fd5d4db359620a28072ddfaa
+          ref: 9f7f85260315fbd1a9e74cfc27a024d5946a00e4
           path: .build/rtg
           persist-credentials: false
       - uses: actions/setup-java@v4

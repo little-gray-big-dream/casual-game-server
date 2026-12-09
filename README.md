@@ -6,11 +6,11 @@
 
 ## 本地启动
 
-本项目依赖 `io.github.littlegraybigdream:rtg-spring-boot-starter:0.3.0`。首次在新机器构建时，先将 RTG 安装到同一个 Maven 本地仓库。从本项目的上级目录执行以下命令，已有对应版本的开发机可直接构建业务服务。
+本项目依赖 `com.maple:rtg-spring-boot-starter:0.3.0`。首次在新机器构建时，先将 RTG 安装到同一个 Maven 本地仓库。从本项目的上级目录执行以下命令，已有对应版本的开发机可直接构建业务服务。
 
 ```sh
 git clone https://github.com/little-gray-big-dream/RTG.git
-git -C RTG checkout f46abc67622ea689fd5d4db359620a28072ddfaa
+git -C RTG checkout 9f7f85260315fbd1a9e74cfc27a024d5946a00e4
 mvn -f RTG/pom.xml clean install
 ```
 
@@ -35,4 +35,4 @@ java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar
 | `GET /ping?pingTime=123` | RTG 的 HTTP 入口返回 `{"pingTime":123}`。 |
 | `ws://localhost:8080/ws/v1` | 连接后发 `{"op":"ping","pingTime":123}`，应收到 `{"type":"pong","pingTime":123}`。 |
 
-客户端进房、准备、操作、断线恢复沿用 RTG 公共协议。可选的渠道认证、Redis 或 MySQL 按部署环境配置。[RTG 协议](https://github.com/little-gray-big-dream/RTG/blob/f46abc67622ea689fd5d4db359620a28072ddfaa/docs/protocol.md) · [部署配置](https://github.com/little-gray-big-dream/RTG/blob/f46abc67622ea689fd5d4db359620a28072ddfaa/docs/platform.md)
+客户端进房、准备、操作、断线恢复沿用 RTG 公共协议。可选的渠道认证、Redis 或 MySQL 按部署环境配置。[RTG 协议](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/protocol.md) · [部署配置](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/platform.md)
