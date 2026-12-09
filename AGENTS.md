@@ -4,7 +4,7 @@
 
 沿用 `fishing` 的 Maven 组织名 `com.maple`。业务代码使用 `com.maple.game.casual` 根包，框架类从 `com.maple.rtg` 导入。
 
-业务服务用 Spring Profile 区分 `dev`、`test`、`pre`、`prod`，本地默认 `dev`。公共部署配置写在 `bootstrap.yml`，环境差异写在 `bootstrap-<环境>.yml`。所有环境共用一份 JAR 和 `application.yml` 中的玩法默认值。
+业务服务用 Spring Profile 区分 `dev`、`test`、`pre`、`prod`，本地默认 `dev`。沿用 `fishing` 按部署环境组织配置的方式，把 MySQL 连接（`spring.mysql.data`）、端口、`config.env` 和 `config.number` 放在对应的 `bootstrap-<环境>.yml`。数据库账号和密码由环境变量提供。`bootstrap.yml` 将连接信息映射给 RTG 的 JDBC 存储，维护共用的实例编号映射和日志格式。各玩法的默认值放在 `src/main/resources/games/`，由 `application.yml` 导入。所有环境共用一份 JAR。
 
 ## 新玩法放在哪里
 
@@ -23,7 +23,7 @@
 ## 枚举、常量和配置
 
 - 玩法模式、动作、阶段、花色、犯规、结果和错误码等有限集合使用 Java `enum`。在协议入口把前端传值映射成枚举，出站时保留前端协议约定的值。
-- 能调的数据放在配置里。黑八的回合时长、帧间隔、桌面尺寸、物理参数和初始球阵由 `games.eight-ball` 配置，经 `EightBallSettings` 校验和绑定。新增业务逻辑直接使用绑定值，统一默认值来源。[应用配置](src/main/resources/application.yml)
+- 能调的数据放在配置里。黑八的回合时长、帧间隔、桌面尺寸、物理参数和初始球阵由 `games.eight-ball` 配置，经 `EightBallSettings` 校验和绑定。新增业务逻辑直接使用绑定值，统一默认值来源。[黑八配置](src/main/resources/games/eight-ball.yml)
 - 由游戏定义或协议固定的值使用有含义的名称，例如黑八球号、协议版本和击球力度范围。业务分支通过枚举或具名常量表达含义。坐标、单位、字段或枚举值涉及前端时，同步维护 `docs` 中的联调文档与 TypeScript 声明。
 
 ## 本地验证与 Git

@@ -1,5 +1,11 @@
-server:
-  port: ${SERVER_PORT:9001}
+rtg:
+  platform:
+    store: jdbc
+    data:
+      url: ${spring.mysql.data.jdbcUrl}
+      username: ${spring.mysql.data.username}
+      password: ${spring.mysql.data.password}
+    server-number: ${config.number:0}
 
 logging:
   pattern:

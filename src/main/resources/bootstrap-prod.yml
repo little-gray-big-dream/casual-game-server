@@ -1,2 +1,13 @@
+spring:
+  mysql:
+    data:
+      jdbcUrl: ${GAME_DB_URL}
+      username: ${GAME_DB_USER}
+      password: ${GAME_DB_PASSWORD}
+
+server:
+  port: 9001
+
 config:
   env: prod
+  number: 0

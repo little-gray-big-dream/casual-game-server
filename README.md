@@ -14,14 +14,23 @@ git -C RTG checkout 9f7f85260315fbd1a9e74cfc27a024d5946a00e4
 mvn -f RTG/pom.xml clean install
 ```
 
-在 `casual-game-server` 根目录执行以下命令。`mvn -v` 应显示 Java 21。
+本地默认连接 `127.0.0.1:3306` 的 `casual_game_dev` 库。首次启动前，用 MySQL 管理账号创建该库，并为业务账号授予该库的 `CREATE`、`SELECT`、`INSERT` 和 `UPDATE` 权限。RTG 在启动时自动建表。
 
-```sh
+```sql
+CREATE DATABASE IF NOT EXISTS casual_game_dev CHARACTER SET utf8mb4;
+```
+
+在 `casual-game-server` 根目录打开 PowerShell，使用业务账号运行以下命令。`mvn -v` 应显示 Java 21。
+
+```powershell
+$dbAccount = Get-Credential -Message '输入开发库的 MySQL 用户名和密码'
+$env:GAME_DB_USER = $dbAccount.UserName
+$env:GAME_DB_PASSWORD = $dbAccount.GetNetworkCredential().Password
 mvn clean verify
 java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar
 ```
 
-服务默认监听 `9001`，可用环境变量 `SERVER_PORT` 调整。默认配置可直接在本地 JVM 启动。GitHub Actions 在干净环境安装上述固定提交的 RTG，再编译和打包业务服务。
+服务默认监听 `9001`，可用环境变量 `SERVER_PORT` 调整。执行本地测试时，可将 `SPRING_PROFILES_ACTIVE` 设为 `test` 并使用独立测试库的账号。GitHub Actions 在干净环境安装上述固定提交的 RTG，再编译和打包业务服务。
 
 ## 环境配置
 
@@ -31,7 +40,17 @@ java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar
 java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar --spring.profiles.active=pre
 ```
 
-`src/main/resources/application.yml` 保存共用玩法参数，并导入 `bootstrap.yml`。公共端口和日志格式放在 `bootstrap.yml`，各环境的差异放在 `bootstrap-dev.yml`、`bootstrap-test.yml`、`bootstrap-pre.yml` 和 `bootstrap-prod.yml`。环境文件沿用 `fishing` 的 `config.env`，启动日志会显示 `[dev]`、`[test]`、`[pre]` 或 `[prod]`。实际外部服务地址和凭据由部署环境提供。
+每个 `bootstrap-<环境>.yml` 都列出本环境的 MySQL 连接（`spring.mysql.data`）、HTTP 和 WebSocket 共用的 `server.port`、日志使用的 `config.env` 和 RTG 大厅使用的实例编号 `config.number`。可用 `SERVER_PORT`、`CONFIG_NUMBER` 分别覆盖端口和编号。[测试服配置](src/main/resources/bootstrap-test.yml)
+
+| 环境 | MySQL 地址 | 账号和密码 |
+| --- | --- | --- |
+| `dev` | 默认 `jdbc:mysql://127.0.0.1:3306/casual_game_dev`，可用 `GAME_DB_URL` 覆盖 | `GAME_DB_USER`、`GAME_DB_PASSWORD` |
+| `test` | 默认 `jdbc:mysql://127.0.0.1:3306/casual_game_test`，可用 `GAME_DB_URL` 覆盖 | 同上 |
+| `pre`、`prod` | 部署时分别设置本环境的 `GAME_DB_URL` | 同上 |
+
+四个环境都使用 RTG 的 JDBC 存储和 HikariCP 连接池。`rtg_platform_data` 保存大厅版本和大厅配置。黑八的实时球位、回合和胜负判定由房间维护。
+
+`application.yml` 导入公共服务配置和各玩法的默认参数。`bootstrap.yml` 将 `spring.mysql.data` 和实例编号映射到 RTG，并在日志中标出当前环境。[公共服务配置](src/main/resources/bootstrap.yml) · [黑八参数](src/main/resources/games/eight-ball.yml)
 
 ## 分层与玩法接入
 
@@ -45,4 +64,4 @@ java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar --spring.profiles.active=
 | `GET /ping?pingTime=123` | RTG 的 HTTP 入口返回 `{"pingTime":123}`。 |
 | `ws://localhost:9001/ws/v1` | 连接后发 `{"op":"ping","pingTime":123}`，应收到 `{"type":"pong","pingTime":123}`。 |
 
-客户端进房、准备、操作、断线恢复沿用 RTG 公共协议。可选的渠道认证、Redis 或 MySQL 按部署环境配置。[RTG 协议](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/protocol.md) · [部署配置](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/platform.md)
+客户端进房、准备、操作、断线恢复沿用 RTG 公共协议。[RTG 协议](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/protocol.md) · [部署配置](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/platform.md)
