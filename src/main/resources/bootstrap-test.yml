@@ -1,4 +1,10 @@
 spring:
+  config:
+    import: nacos:eight-ball.yml?group=DEFAULT_GROUP&refreshEnabled=false
+  cloud:
+    nacos:
+      config:
+        namespace: casual-game-test
   mysql:
     data:
       jdbcUrl: ${GAME_DB_URL:jdbc:mysql://127.0.0.1:3306/casual_game_test}

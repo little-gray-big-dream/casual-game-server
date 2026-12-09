@@ -4,7 +4,7 @@
 
 沿用 `fishing` 的 Maven 组织名 `com.maple`。业务代码使用 `com.maple.game.casual` 根包，框架类从 `com.maple.rtg` 导入。
 
-业务服务用 Spring Profile 区分 `dev`、`test`、`pre`、`prod`，本地默认 `dev`。沿用 `fishing` 按部署环境组织配置的方式，把 MySQL 连接（`spring.mysql.data`）、端口、`config.env` 和 `config.number` 放在对应的 `bootstrap-<环境>.yml`。数据库账号和密码由环境变量提供。`bootstrap.yml` 将连接信息映射给 RTG 的 JDBC 存储，维护共用的实例编号映射和日志格式。各玩法的默认值放在 `src/main/resources/games/`，由 `application.yml` 导入。所有环境共用一份 JAR。
+业务服务用 Spring Profile 区分 `dev`、`test`、`pre`、`pro`，本地默认 `dev`。每个 `bootstrap-<环境>.yml` 定义 MySQL 连接、服务端口、日志环境、大厅配置编号和 Nacos 命名空间。Nacos 和 MySQL 默认连接服务所在机器的 `127.0.0.1`，数据库账号和密码由环境变量提供。所有环境共用一份 JAR。
 
 ## 新玩法放在哪里
 
@@ -23,7 +23,7 @@
 ## 枚举、常量和配置
 
 - 玩法模式、动作、阶段、花色、犯规、结果和错误码等有限集合使用 Java `enum`。在协议入口把前端传值映射成枚举，出站时保留前端协议约定的值。
-- 能调的数据放在配置里。黑八的回合时长、帧间隔、桌面尺寸、物理参数和初始球阵由 `games.eight-ball` 配置，经 `EightBallSettings` 校验和绑定。新增业务逻辑直接使用绑定值，统一默认值来源。[黑八配置](src/main/resources/games/eight-ball.yml)
+- 玩法参数按游戏维护在 Nacos 中。黑八从当前环境命名空间的 `DEFAULT_GROUP/eight-ball.yml` 读取 `games.eight-ball`，经 `EightBallSettings` 在启动时校验。仓库 `config/nacos/` 保存首次发布用的模板。调整运行参数后，在对应环境发布并重启服务。[黑八配置模板](config/nacos/eight-ball.yml)
 - 由游戏定义或协议固定的值使用有含义的名称，例如黑八球号、协议版本和击球力度范围。业务分支通过枚举或具名常量表达含义。坐标、单位、字段或枚举值涉及前端时，同步维护 `docs` 中的联调文档与 TypeScript 声明。
 
 ## 本地验证与 Git

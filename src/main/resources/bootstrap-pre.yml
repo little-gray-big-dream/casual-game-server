@@ -1,7 +1,13 @@
 spring:
+  config:
+    import: nacos:eight-ball.yml?group=DEFAULT_GROUP&refreshEnabled=false
+  cloud:
+    nacos:
+      config:
+        namespace: casual-game-pre
   mysql:
     data:
-      jdbcUrl: ${GAME_DB_URL}
+      jdbcUrl: ${GAME_DB_URL:jdbc:mysql://127.0.0.1:3306/casual_game_pre}
       username: ${GAME_DB_USER}
       password: ${GAME_DB_PASSWORD}
 

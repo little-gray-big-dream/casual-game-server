@@ -4,6 +4,10 @@ spring:
   profiles:
     default: dev
   config:
-    import:
-      - classpath:games/eight-ball.yml
-      - classpath:bootstrap.yml
+    import: classpath:bootstrap.yml
+  cloud:
+    nacos:
+      config:
+        server-addr: 127.0.0.1:8848
+        username: ${NACOS_USERNAME:}
+        password: ${NACOS_PASSWORD:}

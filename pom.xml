@@ -14,8 +14,14 @@
     <properties>
         <java.version>21</java.version>
         <rtg.version>0.3.0</rtg.version>
+        <spring-cloud-alibaba.version>2025.0.0.0</spring-cloud-alibaba.version>
     </properties>
     <dependencies>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+            <version>${spring-cloud-alibaba.version}</version>
+        </dependency>
         <dependency>
             <groupId>com.maple</groupId>
             <artifactId>rtg-spring-boot-starter</artifactId>
