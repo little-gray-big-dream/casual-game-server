@@ -4,6 +4,8 @@
 
 沿用 `fishing` 的 Maven 组织名 `com.maple`。业务代码使用 `com.maple.game.casual` 根包，框架类从 `com.maple.rtg` 导入。
 
+业务服务用 Spring Profile 区分 `dev`、`test`、`pre`、`prod`，本地默认 `dev`。公共部署配置写在 `bootstrap.yml`，环境差异写在 `bootstrap-<环境>.yml`。所有环境共用一份 JAR 和 `application.yml` 中的玩法默认值。
+
 ## 新玩法放在哪里
 
 沿用 `fishing` 的分包方式。顶层按职责划分，同一玩法在各层使用相同的小写子包名。黑八使用 `eightball`。

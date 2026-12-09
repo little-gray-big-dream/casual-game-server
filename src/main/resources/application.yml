@@ -1,6 +1,10 @@
 spring:
   application:
     name: casual-game-server
+  profiles:
+    default: dev
+  config:
+    import: classpath:bootstrap.yml
 
 games:
   eight-ball:

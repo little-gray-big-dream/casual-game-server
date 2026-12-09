@@ -1,0 +1,6 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  pattern:
+    level: "[${config.env:unknown}] %5p"
