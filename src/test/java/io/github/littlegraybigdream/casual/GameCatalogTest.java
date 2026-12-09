@@ -39,7 +39,13 @@ class GameCatalogTest {
         var expected = json.readTree("""
                 {"gameId":"catalog-fixture","family":"CUSTOM","minSeats":2,"maxSeats":4}
                 """);
-        assertThat(json.readTree(response.getBody()).valueStream().toList()).contains(expected);
+        assertThat(json.readTree(response.getBody()).valueStream().toList()).contains(expected,
+                json.readTree("""
+                        {"gameId":"eight-ball-1v1","family":"CUSTOM","minSeats":2,"maxSeats":2}
+                        """),
+                json.readTree("""
+                        {"gameId":"eight-ball-2v2","family":"CUSTOM","minSeats":4,"maxSeats":4}
+                        """));
     }
 
     @Test
