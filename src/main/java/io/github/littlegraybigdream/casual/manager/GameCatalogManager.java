@@ -1,22 +1,22 @@
-package io.github.littlegraybigdream.casual.service;
+package io.github.littlegraybigdream.casual.manager;
 
-import io.github.littlegraybigdream.casual.repository.GameTypeRepository;
+import io.github.littlegraybigdream.casual.dao.GameTypeDao;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import rtg.game.GameFamily;
 
 @Service
-public class GameCatalogService {
+public class GameCatalogManager {
     public record Entry(String gameId, GameFamily family, int minSeats, int maxSeats) {}
 
-    private final GameTypeRepository repository;
+    private final GameTypeDao gameTypes;
 
-    public GameCatalogService(GameTypeRepository repository) {
-        this.repository = repository;
+    public GameCatalogManager(GameTypeDao gameTypes) {
+        this.gameTypes = gameTypes;
     }
 
     public List<Entry> listGames() {
-        return repository.findAll().stream()
+        return gameTypes.findAll().stream()
                 .map(type -> new Entry(type.id(), type.family(), type.minimumSeats(), type.seats()))
                 .toList();
     }

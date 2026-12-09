@@ -1,3 +1,20 @@
 spring:
   application:
     name: casual-game-server
+
+games:
+  eight-ball:
+    turn-millis: 30000
+    frame-millis: 100
+    table:
+      width: 1000
+      height: 500
+      radius: 11
+      pocket-radius: 23
+      rack-gap: 0.02
+      steps-per-frame: 24
+      max-speed: 1400
+      deceleration: 180
+      cushion-restitution: 0.84
+      collision-restitution: 0.96
+      rack: [1, 10, 3, 6, 8, 14, 11, 2, 13, 4, 7, 12, 5, 15, 9]
