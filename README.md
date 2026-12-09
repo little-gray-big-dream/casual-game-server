@@ -21,7 +21,7 @@ mvn clean verify
 java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar
 ```
 
-服务默认监听 `8080`，可用环境变量 `SERVER_PORT` 调整。默认配置可直接在本地 JVM 启动。GitHub Actions 在干净环境安装上述固定提交的 RTG，再编译和打包业务服务。
+服务默认监听 `9001`，可用环境变量 `SERVER_PORT` 调整。默认配置可直接在本地 JVM 启动。GitHub Actions 在干净环境安装上述固定提交的 RTG，再编译和打包业务服务。
 
 ## 环境配置
 
@@ -43,6 +43,6 @@ java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar --spring.profiles.active=
 | --- | --- |
 | `GET /api/games` | 返回美式 8 球的单打与双打注册，含 `gameId`、`family`、`minSeats` 和 `maxSeats`。 |
 | `GET /ping?pingTime=123` | RTG 的 HTTP 入口返回 `{"pingTime":123}`。 |
-| `ws://localhost:8080/ws/v1` | 连接后发 `{"op":"ping","pingTime":123}`，应收到 `{"type":"pong","pingTime":123}`。 |
+| `ws://localhost:9001/ws/v1` | 连接后发 `{"op":"ping","pingTime":123}`，应收到 `{"type":"pong","pingTime":123}`。 |
 
 客户端进房、准备、操作、断线恢复沿用 RTG 公共协议。可选的渠道认证、Redis 或 MySQL 按部署环境配置。[RTG 协议](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/protocol.md) · [部署配置](https://github.com/little-gray-big-dream/RTG/blob/9f7f85260315fbd1a9e74cfc27a024d5946a00e4/docs/platform.md)
