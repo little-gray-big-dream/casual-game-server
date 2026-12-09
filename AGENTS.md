@@ -23,7 +23,7 @@
 ## 枚举、常量和配置
 
 - 玩法模式、动作、阶段、花色、犯规、结果和错误码等有限集合使用 Java `enum`。在协议入口把前端传值映射成枚举，出站时保留前端协议约定的值。
-- 玩法参数按游戏维护在 Nacos 中。黑八从当前环境命名空间的 `DEFAULT_GROUP/eight-ball.yml` 读取 `games.eight-ball`，经 `EightBallSettings` 在启动时校验。仓库 `config/nacos/` 保存首次发布用的模板。调整运行参数后，在对应环境发布并重启服务。[黑八配置模板](config/nacos/eight-ball.yml)
+- 玩法参数按游戏维护在 Nacos 中。黑八从当前环境的命名空间读取 `eight-ball.yml`，Group 使用环境名（`dev`、`test`、`pre` 或 `pro`）。`games.eight-ball` 经 `EightBallSettings` 在启动时校验。仓库 `config/nacos/` 保存首次发布用的模板。调整运行参数后，在对应环境发布并重启服务。[黑八配置模板](config/nacos/eight-ball.yml)
 - 由游戏定义或协议固定的值使用有含义的名称，例如黑八球号、协议版本和击球力度范围。业务分支通过枚举或具名常量表达含义。坐标、单位、字段或枚举值涉及前端时，同步维护 `docs` 中的联调文档与 TypeScript 声明。
 
 ## 本地验证与 Git

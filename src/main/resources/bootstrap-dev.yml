@@ -1,6 +1,6 @@
 spring:
   config:
-    import: nacos:eight-ball.yml?group=DEFAULT_GROUP&refreshEnabled=false
+    import: nacos:eight-ball.yml?group=dev&refreshEnabled=false
   cloud:
     nacos:
       config:

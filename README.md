@@ -30,7 +30,7 @@ mvn -f RTG/pom.xml clean install
 CREATE DATABASE IF NOT EXISTS casual_game_dev CHARACTER SET utf8mb4;
 ```
 
-首次部署时，在游戏服务所在服务器上打开 Nacos 控制台 `http://127.0.0.1:8848/nacos`。创建下表中部署环境对应的命名空间，**命名空间 ID** 填表中给出的值。在该空间创建 `eight-ball.yml`，Group 选 `DEFAULT_GROUP`，格式选 `YAML`，粘贴初始参数并发布。Nacos 启用鉴权时，通过 `NACOS_USERNAME` 和 `NACOS_PASSWORD` 提供读取配置的账号。[黑八初始参数](config/nacos/eight-ball.yml)
+首次部署时，在游戏服务所在服务器上打开 Nacos 控制台 `http://127.0.0.1:8848/nacos`。创建下表中部署环境对应的命名空间，**命名空间 ID** 填表中给出的值。在该空间创建 `eight-ball.yml`，Group 填当前环境名（`dev`、`test`、`pre` 或 `pro`），格式选 `YAML`，粘贴初始参数并发布。Nacos 启用鉴权时，通过 `NACOS_USERNAME` 和 `NACOS_PASSWORD` 提供读取配置的账号。[黑八初始参数](config/nacos/eight-ball.yml)
 
 在 `casual-game-server` 根目录打开 PowerShell，使用数据库业务账号运行以下命令。`mvn -v` 应显示 Java 21。
 
@@ -52,11 +52,11 @@ java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar
 java -jar target/casual-game-server-0.1.0-SNAPSHOT.jar --spring.profiles.active=pro
 ```
 
-每个 `bootstrap-<环境>.yml` 指定 Nacos 命名空间、MySQL 连接、HTTP 和 WebSocket 共用的 `server.port`、日志环境 `config.env` 及大厅配置编号 `config.number`。[生产配置](src/main/resources/bootstrap-pro.yml)
+每个 `bootstrap-<环境>.yml` 指定 Nacos 命名空间及分组、MySQL 连接、HTTP 和 WebSocket 共用的 `server.port`、日志环境 `config.env` 及大厅配置编号 `config.number`。[生产配置](src/main/resources/bootstrap-pro.yml)
 
 四个环境默认连接游戏服所在服务器的 Nacos `127.0.0.1:8848` 和 MySQL `127.0.0.1:3306`。MySQL 凭据通过 `GAME_DB_USER`、`GAME_DB_PASSWORD` 注入，已有数据库可通过 `GAME_DB_URL` 指定。
 
-| 环境 | Nacos 命名空间 ID | 默认 MySQL 库名 |
+| 环境 / Nacos Group | Nacos 命名空间 ID | 默认 MySQL 库名 |
 | --- | --- | --- |
 | `dev` | `casual-game-dev` | `casual_game_dev` |
 | `test` | `casual-game-test` | `casual_game_test` |
