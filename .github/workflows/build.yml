@@ -1,0 +1,25 @@
+name: Java build
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: little-gray-big-dream/RTG
+          ref: f46abc67622ea689fd5d4db359620a28072ddfaa
+          path: .build/rtg
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Install RTG 0.3.0
+        run: mvn -B -ntp -f .build/rtg/pom.xml -DskipTests install
+      - name: Verify and package the game server
+        run: mvn -B -ntp clean verify
